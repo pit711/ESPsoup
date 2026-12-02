@@ -5,7 +5,7 @@
 <h1 align="center">ESPsoup</h1>
 <p align="center">A receive-only radio scanner app for the ESP32-C5 — Android, Windows and the browser.</p>
 
-<p align="center"><i>🍲 Public beta 0.4 (app 0.12.15) · <a href="https://github.com/pit711/ESPsoup/releases/latest">Android APK</a> · <a href="https://app.espsoup.com/">web app</a> · Windows app coming soon.</i></p>
+<p align="center"><i>Public beta 0.4 (app 0.12.15) · <a href="https://github.com/pit711/ESPsoup/releases/latest">Android APK</a> · <a href="https://app.espsoup.com/">web app</a></i></p>
 
 <p align="center">
   <a href="https://app.espsoup.com/"><img src="https://img.shields.io/badge/web%20app-app.espsoup.com-e8590c" alt="Web app"></a>
@@ -18,7 +18,7 @@
 
 ESPsoup turns an **ESP32-C5** board, plugged into your phone or PC by USB,
 into a spectrum scanner for the **2.4 GHz and 5 GHz bands**. It decodes
-Bluetooth, Wi-Fi, Zigbee, Thread, drones, mobile cells, cars (ITS-G5) and live analog FPV video on its own little TV.
+Bluetooth, Wi-Fi, Zigbee, Thread, drones, mobile cells, cars (ITS-G5) and live analog FPV video.
 Everything is decoded locally on your device, and ESPsoup never transmits.
 
 **New in beta 0.4:** an experimental **60 GHz radar** tool for the Seeed Studio MR60BHA2 kit, **RTL-SDR and PlutoSDR added** (spectrum and waterfall on the desktop),
@@ -29,11 +29,9 @@ Italiano, 日本語, 한국어, Nederlands, Polski, Português (Brasil), Român�
 
 ## Tabs
 
-The 0.12 interface has four tabs.
-
-| Tab | What's in it |
+| Tab | Functions |
 |---|---|
-| **Scan** | Type a signal type (*ELRS*, *AirTag*, *HDZero* …) and search it in one tap — or tap ingredients and hit **Search ingredients (n)**, or just **Search everything**. Searches keep running until you stop them. Every find has **Find** and ▶; **Clear finds** (tap twice) empties the list. |
+| **Scan** | Type a signal type (*ELRS*, *AirTag*, *HDZero* …) and search it in one tap — or tap ingredients and hit **Search ingredients (n)**, or **Search everything**. Searches keep running until you stop them. Every find has **Find** and ▶; **Clear finds** (tap twice) empties the list. |
 | **Spectrum** | Live spectrum and waterfall. Type a frequency like in SDR software — `2437`, `5.8G`, `2437.5`. Frequencies the chip can't reach are marked, with the reason and the nearest receivable one. **Mobile networks:** operator uplink / downlink blocks per EU country. On the desktop also an **RTL-SDR or PlutoSDR** as receiver. |
 | **Tools** | **TV**, Panorama (live, with its own start/stop), Wi-Fi channels (now and over 24 h), Find on any frequency with a GPS heatmap, Burst catcher, Map (also offline), Recordings, Identify, diagnostics recording — and the **60 GHz radar** when the MR60BHA2 kit is connected. |
 | **Device** | Firmware flasher (right firmware per chip, backup first, every write verified), calibration, second board, notifications, MQTT export, settings. |
@@ -55,12 +53,12 @@ The 0.12 interface has four tabs.
 | Tools | Find (hot/cold) | Wi-Fi channels |
 |---|---|---|
 | <img src="assets/screenshots/tools-tv.png" width="250"> | <img src="assets/screenshots/find.png" width="250"> | <img src="assets/screenshots/wifi-channels.png" width="250"> |
-| *TV, Panorama, Find, Burst catcher, Map, Recordings* | *Walk around — the pot gets hotter as you get closer* | *Occupancy now and over 24 h* |
+| *TV, Panorama, Find, Burst catcher, Map, Recordings* | *Signal strength as hot/cold while you move* | *Occupancy now and over 24 h* |
 
 | Identify | Light theme | Measuring tip |
 |---|---|---|
 | <img src="assets/screenshots/identify.png" width="250"> | <img src="assets/screenshots/light-scan.png" width="250"> | <img src="assets/screenshots/airplane-hint.png" width="250"> |
-| *“What is this?” — classifier on any frequency* | *Light and dark* | *Airplane mode before measuring* |
+| *Classifier on any frequency* | *Light and dark* | *Airplane mode before measuring* |
 
 ## ESPsoup TV
 
@@ -71,7 +69,7 @@ channel ◀ ▶, seek, an auto cycle with adjustable interval and *stop on a pic
 | Raceband R5 | No signal = snow | Any frequency |
 |---|---|---|
 | <img src="assets/screenshots/tv-r5.png" width="250"> | <img src="assets/screenshots/tv-snow.png" width="250"> | <img src="assets/screenshots/tv-free-5800.png" width="250"> |
-| *5806 MHz, PAL, ~25 fps* | *Picture right away, even without a sender* | *5800 MHz typed in, NTSC detected* |
+| *5806 MHz, PAL, ~25 fps* | *Snow without a sender* | *5800 MHz typed in, NTSC detected* |
 
 | 2.4 GHz AV sender | Switching channels | Colour (rough) |
 |---|---|---|
@@ -95,7 +93,7 @@ The 1.2/1.3 GHz FPV band can't be received by the ESP32-C5, and digital systems 
 
 **● Record** saves the picture as a WebM video (plays in VLC, browsers and most players): channel, frequency, norm, SNR and time
 burned in, the original picture also in red night mode, long recordings split into 10-minute files. **⟲ Last 30 s** saves the
-last 30 seconds from memory — after the drone has already flown by. With several boards, *All pictures in one video* records the
+last 30 seconds from memory. With several boards, *All pictures in one video* records the
 whole Multi-TV grid.
 
 <img src="assets/screenshots/tv-recording-multi.png" width="760" alt="Frame of a Multi-TV recording: left picture snow on AV2 2432 MHz, right picture the ESPsoup test picture on 2462 MHz, with burned-in channel, frequency, SNR and time">
@@ -197,7 +195,7 @@ flashes and verifies every image. Compared with ESP-SDR it adds:
 
 - **gap-free reception** instead of snapshots (burst catcher, packet catcher),
 - the **5.9 GHz extension** up to 5990 MHz (upper 5.8 GHz band, ITS-G5),
-- **video and Bluetooth demodulation on the chip** — that's what makes the live TV at ~25 frames/s possible.
+- **video and Bluetooth demodulation on the chip**, needed for the live TV at ~25 frames/s.
 
 For the 60 GHz radar, the ESP32-C6 on the MR60BHA2 kit gets its own **[ESPsoup radar firmware 0.7.2](https://github.com/pit711/mr60bha2-sdr-firmware/releases/tag/v0.7.2)**
 ([source](https://github.com/pit711/mr60bha2-sdr-firmware), GPL-3.0-or-later, a fork of the ESPsoup firmware): receive-only ESP-SDR plus a link to the radar module.
@@ -215,8 +213,8 @@ Any **ESP32-C5** board works — it is the only ESP32 with the 5 GHz radio ESPso
 
 | <a href="https://espsoup.com/go/c5-ext"><img src="https://espsoup.com/amzimg/c5-ext" width="170" alt="Waveshare ESP32-C5 board with external antenna connector"></a> | <a href="https://espsoup.com/go/c5-xiao"><img src="https://espsoup.com/amzimg/c5-xiao" width="170" alt="Seeed Studio XIAO ESP32-C5"></a> | <a href="https://espsoup.com/go/c5-pcb"><img src="https://espsoup.com/amzimg/c5-pcb" width="170" alt="Waveshare ESP32-C5 board with PCB antenna"></a> |
 |:---:|:---:|:---:|
-| **Dev board + antenna connector** ⭐ | **Mini · Seeed XIAO ESP32-C5** | **Dev board, PCB antenna** |
-| ESP32-C5-WROOM-1U with U.FL — best reception, room for a better 2.4/5 GHz antenna | thumb-sized, U.FL connector — great as a second board | simplest option, fine for the 2.4/5 GHz recipes |
+| **Dev board + antenna connector** | **Mini · Seeed XIAO ESP32-C5** | **Dev board, PCB antenna** |
+| ESP32-C5-WROOM-1U, U.FL connector for an external 2.4/5 GHz antenna | Thumb-sized, U.FL connector | PCB antenna |
 | [View on Amazon](https://espsoup.com/go/c5-ext) | [View on Amazon](https://espsoup.com/go/c5-xiao) | [View on Amazon](https://espsoup.com/go/c5-pcb) |
 
 Optional, only for the experimental 60 GHz radar tool:
@@ -227,7 +225,7 @@ Optional, only for the experimental 60 GHz radar tool:
 | XIAO ESP32-C6 + HLK-LD6002 radar — not a receiver for the other tools; the ESP32-C5 stays your main board |
 | [View on Amazon](https://espsoup.com/go/mr60bha2) |
 
-<sub>Affiliate links (ad). As an Amazon Associate I earn from qualifying purchases — it costs you nothing extra and keeps the soup cooking.
+<sub>Affiliate links (ad). As an Amazon Associate I earn from qualifying purchases.
 Product photos come from Amazon.</sub>
 
 **Multi-TV:** one board shows one analog channel at a time, so it's one board per channel — 8 boards for a whole band (e.g. Raceband R1–R8).
@@ -242,15 +240,15 @@ Also needed:
 
 ESPsoup is a hobby project. Tips pay for test boards and antennas:
 
-- ☕ **Ko-fi:** https://ko-fi.com/711it
-- 💸 **PayPal:** https://paypal.me/711IT
+- **Ko-fi:** https://ko-fi.com/711it
+- **PayPal:** https://paypal.me/711IT
 
 ## Credits
 
 - **[ESPARGOS ESP-SDR](https://github.com/ESPARGOS/esp-sdr)** (GPL-3.0-or-later) — the I/Q receiver firmware for ESP32 chips that everything here builds on.
   The ESPsoup firmware is a fork of it; its hardware DC calibration is ported from ESP-SDR's ESP32-S31 streaming code.
 - **[eSpDR](https://github.com/h0m3us3r/eSpDR)** by h0m3us3r (0BSD) — an ESP32-S3 software-defined radio that streams raw baseband I/Q samples
-  at 80 MS/s with lossless compression and integrity checking. Thanks for the groundwork and for sharing it openly.
+  at 80 MS/s with lossless compression and integrity checking.
 - **[C5VRX](https://github.com/konradit/C5VRX)** by konradit (GPL-3.0-only) — the idea of the gap-free capture path
   (modem diagnostic bus → GPIO loopback → PARLIO → circular DMA) and a tuning experiment (`phy_set_freq`). ESPsoup's implementation is
   independent; no C5VRX code was copied (see the firmware's NOTICE).
@@ -266,5 +264,5 @@ Public beta. The web app at [app.espsoup.com](https://app.espsoup.com/) and the 
 A license for the ESPsoup app itself has not been chosen yet. The firmware is GPL-3.0: ESP-SDR by ESPARGOS is GPL-3.0,
 and the ESPsoup firmware and the ESPsoup radar firmware based on it are published under GPL-3.0-or-later with full source.
 
-ESPsoup only receives (the optional MR60BHA2 radar module emits 60 GHz, as every radar sensor does). Rules on receiving radio signals and on what you may do with the information differ between countries — use it responsibly.
+ESPsoup only receives (the optional MR60BHA2 radar module emits 60 GHz, as every radar sensor does). Rules on receiving radio signals and on what you may do with the information differ between countries.
 ESPsoup is an independent project. It is not affiliated with Espressif Systems or with the ESPARGOS / ESP-SDR project. ESP32 is a trademark of Espressif Systems.
