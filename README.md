@@ -3,8 +3,7 @@
 </p>
 
 <h1 align="center">ESPsoup</h1>
-<p align="center"><b>Scoop signals from the frequency soup.</b><br>
-A receive-only radio scanner app for the ESP32-C5 — Android, Windows and the browser.</p>
+<p align="center">A receive-only radio scanner app for the ESP32-C5 — Android, Windows and the browser.</p>
 
 <p align="center"><i>🍲 Public beta 0.4 (app 0.12.15) · <a href="https://github.com/pit711/ESPsoup/releases/latest">Android APK</a> · <a href="https://app.espsoup.com/">web app</a> · Windows app coming soon.</i></p>
 
@@ -17,8 +16,8 @@ A receive-only radio scanner app for the ESP32-C5 — Android, Windows and the b
 
 ---
 
-The air around you is a soup of radio signals. ESPsoup turns a cheap **ESP32-C5** board, plugged into your phone or PC by USB,
-into a pocket spectrum scanner for the **2.4 GHz and 5 GHz bands**. It shows what's cooking and scoops out whatever it can decode —
+ESPsoup turns an **ESP32-C5** board, plugged into your phone or PC by USB,
+into a spectrum scanner for the **2.4 GHz and 5 GHz bands**. It decodes
 Bluetooth, Wi-Fi, Zigbee, Thread, drones, mobile cells, cars (ITS-G5) and live analog FPV video on its own little TV.
 Everything is decoded locally on your device, and ESPsoup never transmits.
 
@@ -28,9 +27,9 @@ a smarter Find, an offline map, diagnostics recording, a mobile-network band pic
 **23 languages:** English, Deutsch, Українська, Български, Čeština, Ελληνικά, Español, Français, हिन्दी, Hrvatski, Magyar, Bahasa Indonesia,
 Italiano, 日本語, 한국어, Nederlands, Polski, Português (Brasil), Română, Svenska, Türkçe, Tiếng Việt, 简体中文 — picked from the phone's or browser's language, or under Device → Language.
 
-## Four tabs, two or three taps
+## Tabs
 
-The 0.12 interface has four areas. Every function is at most two or three taps away.
+The 0.12 interface has four tabs.
 
 | Tab | What's in it |
 |---|---|
@@ -48,7 +47,7 @@ The 0.12 interface has four areas. Every function is at most two or three taps a
 
 ### Spectrum and Tools
 
-| Type a frequency | Honest tuning | Panorama |
+| Type a frequency | Tuning gap | Panorama |
 |---|---|---|
 | <img src="assets/screenshots/freq-typing.png" width="250"> | <img src="assets/screenshots/freq-gap.png" width="250"> | <img src="assets/screenshots/pano-all.png" width="250"> |
 | *`5.8G` → 5800 MHz, UNII-3* | *3500 MHz is in the chip's gap — marked, with the nearest frequency* | *Live sweep over everything receivable* |
@@ -63,7 +62,7 @@ The 0.12 interface has four areas. Every function is at most two or three taps a
 | <img src="assets/screenshots/identify.png" width="250"> | <img src="assets/screenshots/light-scan.png" width="250"> | <img src="assets/screenshots/airplane-hint.png" width="250"> |
 | *“What is this?” — classifier on any frequency* | *Light and dark* | *Airplane mode before measuring* |
 
-## 📺 ESPsoup TV
+## ESPsoup TV
 
 **Tools → TV** is an analog video receiver. Pick a channel table — **Raceband, Fatshark, Boscam A / B / E, Lowband, 2.4 GHz AV** —
 or type any frequency. The picture starts at once (snow when there's nothing on air), with PAL / NTSC / auto,
@@ -105,24 +104,23 @@ whole Multi-TV grid.
 
 <sub>Phone screenshots from an Android phone with an ESP32-C5 on USB-OTG. Addresses of real neighbours are masked, and no map or heatmap of a real location is shown.</sub>
 
-## 📡 60 GHz radar (experimental)
+## 60 GHz radar (experimental)
 
-With the **Seeed Studio MR60BHA2** kit (XIAO ESP32-C6 + HLK-LD6002 60 GHz radar, see [What you need](#what-you-need)) and the
+With the **Seeed Studio MR60BHA2** kit (XIAO ESP32-C6 + HLK-LD6002 60 GHz radar, see [Hardware](#hardware)) and the
 [ESPsoup radar firmware](https://github.com/pit711/mr60bha2-sdr-firmware), **Tools → 60 GHz radar** shows presence, distance,
 the target's position with a trail, the point cloud, **breathing and heart rate** (for a person sitting still 0.4–1.5 m away),
 live charts for vital signs, distance and phase, a top-down view and detection-zone settings. A small radar overlay can float over
 the spectrum and waterfall. The tool only appears while the radar firmware is connected. It is experimental, and the vital signs
 are not medical measurements. The ESP32-C5 itself can't do this, and the radar module — unlike ESPsoup's receivers — emits 60 GHz, as every radar sensor does.
 
-## 📻 RTL-SDR and PlutoSDR
+## RTL-SDR and PlutoSDR
 
-**RTL-SDR and PlutoSDR added:** in desktop Chrome or Edge, an RTL-SDR or a PlutoSDR can be picked as receiver over WebUSB,
-with live spectrum and waterfall. For now that's all — the decoders still need the ESP32, and external SDRs don't work on Android yet.
+In desktop Chrome or Edge, an RTL-SDR or a PlutoSDR can be picked as receiver over WebUSB,
+with live spectrum and waterfall. The decoders still need the ESP32, and external SDRs don't work on Android yet.
 
-## What works, what partly works, what doesn't
+## Signal support
 
-The ESP32-C5 is a Wi-Fi chip, not a lab SDR. This is what ESPsoup really does with it — tested on real air and
-with recorded signals (October 2026).
+Tested on real air and with recorded signals (October 2026).
 
 ✅ works · ◐ partly (recognised, but not fully decoded or not reliable yet) · ❌ not possible
 
@@ -185,10 +183,10 @@ with recorded signals (October 2026).
 | ❌ | Wi-Fi 6E, 10 GHz, QO-100 | above 6 GHz | The radio ends below 6 GHz |
 | ❌ | Calls, audio, message contents | – | By design: ESPsoup only shows public broadcast information |
 
-**Bottom line:** a good 2.4/5 GHz scanner and decoder for about **2.13–2.73 GHz and 4.79–5.99 GHz** — with live analog video, drone Remote ID and LTE/5G cell identities. It is not a broadband SDR.
+Range: about **2.13–2.73 GHz and 4.79–5.99 GHz**. ESPsoup is not a broadband SDR.
 
-> **Measuring?** Put your phone in **airplane mode**, or at least switch off its Wi-Fi and Bluetooth — they transmit a few centimetres
-> from the ESP32 and would be the loudest ingredient in the soup. USB-OTG and GPS keep working. The app reminds you.
+> **Measuring:** put your phone in **airplane mode**, or at least switch off its Wi-Fi and Bluetooth — they transmit a few centimetres
+> from the ESP32. USB-OTG and GPS keep working. The app reminds you.
 
 ## Firmware
 
@@ -205,15 +203,15 @@ For the 60 GHz radar, the ESP32-C6 on the MR60BHA2 kit gets its own **[ESPsoup r
 ([source](https://github.com/pit711/mr60bha2-sdr-firmware), GPL-3.0-or-later, a fork of the ESPsoup firmware): receive-only ESP-SDR plus a link to the radar module.
 **Device → Firmware** picks the right firmware per chip — ESP32-C5 → ESPsoup firmware 0.7.1, ESP32-C6 → radar firmware 0.7.2. The ESP32-C5 optimisations don't apply to the C6.
 
-## Coming next
+## Roadmap
 
 - **Windows app** — coming soon. Android: [beta APK](https://github.com/pit711/ESPsoup/releases/latest); browser: [app.espsoup.com](https://app.espsoup.com/).
 - Better colour in the TV picture.
 - Decoding BLE Long Range, surer identification of RC links.
 
-## What you need
+## Hardware
 
-Any **ESP32-C5** board works — it is the only ESP32 with the 5 GHz radio ESPsoup needs. Three boards we test with:
+Any **ESP32-C5** board works — it is the only ESP32 with the 5 GHz radio ESPsoup needs. Tested boards:
 
 | <a href="https://espsoup.com/go/c5-ext"><img src="https://espsoup.com/amzimg/c5-ext" width="170" alt="Waveshare ESP32-C5 board with external antenna connector"></a> | <a href="https://espsoup.com/go/c5-xiao"><img src="https://espsoup.com/amzimg/c5-xiao" width="170" alt="Seeed Studio XIAO ESP32-C5"></a> | <a href="https://espsoup.com/go/c5-pcb"><img src="https://espsoup.com/amzimg/c5-pcb" width="170" alt="Waveshare ESP32-C5 board with PCB antenna"></a> |
 |:---:|:---:|:---:|
@@ -242,14 +240,12 @@ Also needed:
 
 ## Support
 
-ESPsoup is a hobby project. If you like it, a small tip pays for test boards, antennas and coffee:
+ESPsoup is a hobby project. Tips pay for test boards and antennas:
 
 - ☕ **Ko-fi:** https://ko-fi.com/711it
 - 💸 **PayPal:** https://paypal.me/711IT
 
 ## Credits
-
-ESPsoup stands on the shoulders of these projects — thank you!
 
 - **[ESPARGOS ESP-SDR](https://github.com/ESPARGOS/esp-sdr)** (GPL-3.0-or-later) — the I/Q receiver firmware for ESP32 chips that everything here builds on.
   The ESPsoup firmware is a fork of it; its hardware DC calibration is ported from ESP-SDR's ESP32-S31 streaming code.
